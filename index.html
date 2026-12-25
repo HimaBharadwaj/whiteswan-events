@@ -193,7 +193,7 @@ function grab(el,o){let d=null;
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);return()=>!!d;}
 const openP=q=>{const c=q.t.closest&&q.t.closest('[data-p]');if(c)pop(c.dataset.p,c.dataset.set.split(','),c);};
 $$('[data-spin]').forEach(el=>{const o=el.querySelector('.d3'),isR=el.dataset.spin==='ring';let ry=isR?0:-28,rx=isR?-7:-20,vx=0,vy=0;
-  const held=grab(el,{move(dx,dy){vy=dx*(isR?.32:.5);vx=isR?0:-dy*.5;ry+=vy;rx+=vx;},tap(e,q){openP(q);}});
+  const held=grab(el,{move(dx,dy){vy=dx*(isR?.32:.5);vx=isR?0:-dy*.5;ry+=vy;rx+=vx;},tap(e){let m=1e9,n=null;$$('[data-p]',el).forEach(c=>{const r=c.getBoundingClientRect(),d=Math.abs(e.clientX-r.left-r.width/2)-r.width*.35;if(r.width>30&&d<m){m=d;n=c;}});if(n)pop(n.dataset.p,n.dataset.set.split(','),n);}});
   el.tick=()=>{if(!held()){vy*=.95;vx*=.93;ry+=vy+(reduce?0:(isR?-.16:.3));rx+=vx;if(isR)rx+=(-7-rx)*.05;}
     o.style.transform=isR?`translateZ(-120px) rotateX(${rx}deg) rotateY(${ry}deg)`:`rotateX(${rx}deg) rotateY(${ry}deg)`;
     if(isR){const a=(((-ry%360)+360)%360);cap('#rn',ring[Math.round(a/45)%8]);[...o.children].forEach((c,i)=>{const f=Math.cos((ry+i*45)*Math.PI/180);c.style.filter=`brightness(${(.42+.58*(f+1)/2).toFixed(2)})`;});}};el.tick();});
