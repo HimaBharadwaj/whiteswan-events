@@ -88,7 +88,7 @@ h1,h2,h3{font-family:Bodoni,Didot,Georgia,serif;font-weight:500;line-height:1.06
 #stg .big{position:absolute;inset:0 0 214px;cursor:grab;overflow:hidden;touch-action:none;background:#110A1F}
 .sl{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .7s,transform 1.1s cubic-bezier(.2,.8,.2,1)}.sl.on{opacity:1;transform:none;z-index:1}.sl img{height:100%;pointer-events:none}
 .still{width:100%;object-fit:cover}.pan{width:auto;max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%)}.live .sl.on .pan{animation:pan 13s ease-in-out infinite}
-@keyframes pan{0%,14%,100%{transform:translateX(-50%)}36%,46%{transform:translateX(calc(-1*var(--l,40%)))}72%,84%{transform:translateX(calc(-1*var(--r,60%)))}}
+@keyframes pan{0%,14%,100%{transform:translateX(-50%)}36%,46%{transform:translateX(calc(-1*var(--l,50%)))}72%,84%{transform:translateX(calc(-1*var(--r,50%)))}}
 .sth{position:absolute;inset:0 0 auto;padding:28px 66px 52px 26px;background:linear-gradient(rgba(12,6,24,.85),rgba(12,6,24,.55) 58%,transparent);z-index:4;pointer-events:none}.sth p{font-size:15.5px;line-height:1.4;margin-top:6px;color:#F1E8F8}
 #stg .zoom{top:20px}.slg{position:absolute;right:18px;bottom:238px;margin:0;z-index:4;width:74px;height:44px;filter:drop-shadow(0 0 5px rgba(10,4,20,.9))}
 .inf{position:absolute;left:0;right:0;bottom:0;height:226px;padding:14px 22px 0;background:linear-gradient(170deg,#2A1B47,#150C28);border-radius:14px 14px 0 0;z-index:5}
@@ -247,7 +247,7 @@ $$('[data-wheel]').forEach(el=>{const o=el.firstElementChild,c=$$('.cab',o),hi=$
     if(best!==cur){cur=best;const k=cube[cur];hi.src=src(k);hi.style.objectPosition=D[k][2];cap('#wn',k);if(!reduce)hi.animate([{opacity:.2,transform:'scale(1.35) rotate(12deg)'},{opacity:1,transform:'none'}],{duration:520,easing:'ease-out'});}};el.tick();});
 /* choose your stage: swipe or tap a small photo, then choose */
 {const el=$('[data-stage]'),sl=[...el.children],th=$$('[data-th]'),act=$('.act');let k=0,got=-1,idle=0,touched=false;
-  const pans=()=>$$('.pan',el).forEach(m=>{const f=()=>{const w=m.offsetWidth;if(!w)return;m.style.setProperty('--l',195/w*100+'%');m.style.setProperty('--r',(w-195)/w*100+'%');};m.complete?f():m.addEventListener('load',f);f();});
+  const pans=()=>$$('.pan',el).forEach(m=>{const f=()=>{const w=m.offsetWidth;if(!w||!m.naturalWidth)return;m.style.setProperty('--l',195/w*100+'%');m.style.setProperty('--r',(w-195)/w*100+'%');};m.addEventListener('load',f);f();});
   const go=i=>{k=(i+ST.length)%ST.length;const x=ST[k];sl.forEach((d,j)=>d.classList.toggle('on',j===k));th.forEach((b,j)=>{b.classList.toggle('on',j===k);b.classList.toggle('got',j===got);});
     $('#sn').textContent=x[1];$('#sc').textContent=`Stage ${k+1} of ${ST.length}`;$('#sd').textContent=x[2];$('#sb').textContent='Best for: '+x[3];$('#stg .zoom').dataset.img=x[0];act.classList.toggle('got',k===got);$('#ch').textContent=k===got?'Chosen':'Choose this stage';idle=0;};
   const held=grab(el,{down(){touched=true;},up(e,q){const dx=e.clientX-q.x;if(Math.abs(dx)>28)go(k+(dx<0?1:-1));},tap(){touched=true;}});
