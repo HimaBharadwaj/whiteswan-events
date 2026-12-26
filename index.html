@@ -56,6 +56,12 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .page.set .rv{animation:none!important;opacity:1!important}
 
+.tl{position:absolute;left:28px;top:16px;width:98px;height:58px;z-index:8}.tl img{width:100%;height:auto}
+.lgp{padding-top:84px}.lgp .cred{margin-top:10px}
+.shade::before{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(rgba(6,14,10,.78),rgba(6,14,10,.45) 55%,transparent);z-index:3;pointer-events:none}
+.tl img{filter:drop-shadow(0 1px 5px rgba(0,0,0,.45))}.lgp .say.top{padding-top:86px}
+.idx .ph::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(6,14,10,.75),rgba(6,14,10,.4) 55%,transparent)}
+.gold .tl img,.plain .tl img{filter:brightness(0)}
 /* cover */
 .cov{text-align:center;color:#fff;background:#0A0616}
 .cov .fill{object-position:50% 100%;height:calc(100% - 62px);color:transparent}
@@ -74,7 +80,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 @media(hover:hover){.shot:hover img{transform:scale(1.04)}}
 .shot span{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;font-size:16px;line-height:1.2;background:linear-gradient(transparent,rgba(6,14,10,.76))}
-.rit{top:118px;grid-template:1.05fr 1fr 1.05fr/1.28fr 1fr}.rit .shot:nth-child(1){grid-row:1/3}.rit .shot:nth-child(4){grid-column:1/3}
+.rit{top:174px;grid-template:1.05fr 1fr 1.05fr/1.28fr 1fr}.rit .shot:nth-child(1){grid-row:1/3}.rit .shot:nth-child(4){grid-column:1/3}
 .kid{top:0;grid-template:1.75fr 1fr/1fr 1fr 1fr}.kid .shot:first-child{grid-column:1/4}
 /* carousel */
 .grab{touch-action:none;cursor:grab;position:relative}.grab:active{cursor:grabbing}
@@ -93,7 +99,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 .ths{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:12px 0}.ths button{height:50px;overflow:hidden;position:relative}.ths img{width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.55;transition:opacity .3s}.ths .on img{opacity:1}.ths .on{box-shadow:0 0 0 2px var(--marigold)}
 .ths .got::after{content:"";position:absolute;right:3px;bottom:3px;width:20px;height:20px;border-radius:50%;background:var(--marigold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313231B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
 .act{display:flex;gap:8px}.act .btn{flex:1;min-height:50px;padding:0 10px}#sm{display:none}.act.got #sm{display:flex}.act.got #ch{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
-#stg .say{padding-top:14px}
+#stg .say.top{padding-top:76px}
 /* lights */
 #dark{position:absolute;inset:0;background:#03070A;opacity:.76;z-index:2}.lit #dark{animation:flick 1.5s linear both}
 @keyframes flick{0%{opacity:.76}10%{opacity:.35}16%{opacity:.82}34%{opacity:.8}42%{opacity:.2}50%{opacity:.6}62%{opacity:.1}100%{opacity:0}}
@@ -116,10 +122,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 /* bar under the book */
 #ui{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:64px;margin:0 auto;max-width:440px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#fff;z-index:100}
 .spread #count{min-width:112px}.spread #ui{max-width:var(--bw);height:72px;padding:0;bottom:6px}
-#home{justify-self:start;height:52px;display:grid;place-items:center}#home img{height:46px;width:auto}
-/* the cover carries the logo itself, top left */
-.at-cover #home{visibility:hidden}
-.pg.cov .hd{text-align:left;align-items:flex-start;justify-items:start}.pg.cov .hd h1{margin:0}.pg.cov .hd h1 img{width:158px;height:auto;margin:0}.pg.cov .hd p{margin:12px 0 0;max-width:230px;font-size:16px;line-height:1.35}
+#count{grid-column:2}#call{grid-column:3}
 #count{min-width:74px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
 #call{justify-self:end;min-height:44px;padding:0 20px;font-size:16px}
 
@@ -134,7 +137,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 .cap p{margin-top:4px;color:#D5DFD9;min-height:25px}.cap .row{display:flex;gap:8px;margin-top:14px;align-items:center}.cap .btn{flex:1;padding:0 8px;white-space:nowrap;min-height:50px}.cap .ar{width:50px;height:50px;display:grid;place-items:center;border-radius:3px;background:var(--leaf2)}#view.one .ar{display:none}
 #shut{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:3;width:48px;height:48px;border-radius:3px;background:rgba(10,22,16,.7);display:grid;place-items:center}
 
-@media(max-width:359px){.turn{--w:38px}#ui{padding:0 10px}#home img{height:36px}#count{min-width:62px}#call{padding:0 14px}}
+@media(max-width:359px){.turn{--w:38px}#ui{padding:0 10px}#count{min-width:62px}#call{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important}.lit #dark{opacity:0}}
 /* a phone held sideways: a readable page that scrolls, buttons at the side */
 .wide .stage{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;padding:0}
@@ -147,7 +150,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 <div id="load" role="status" aria-label="Opening the catalogue"><img src="img/logo.webp" width="1232" height="724" alt="White Swan Events"></div>
 <main class="stage"><div class="wrap"><div class="shift" id="shift"><div id="book"></div></div></div></main>
 <div id="turns"><button id="prev" class="turn" aria-label="Previous page" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" class="turn" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<nav id="ui" class="at-cover" aria-label="Catalogue"><button id="home" aria-label="Go to the cover"><img src="img/logo.webp" width="1232" height="724" alt=""></button><span id="count" aria-live="polite"></span><a id="call" class="btn b-gold" href="tel:+919686429687" aria-label="Call 96864 29687">Call</a></nav>
+<nav id="ui" aria-label="Catalogue"><span id="count" aria-live="polite"></span><a id="call" class="btn b-gold" href="tel:+919686429687" aria-label="Call 96864 29687">Call</a></nav>
 <div id="view" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="in"><img id="vi" alt=""></div><div class="cap"><h3 id="vt"></h3><p id="vd"></p><div class="row"><button class="ar" id="vp" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><a class="btn b-gold" target="_blank" rel="noopener" href="https://www.instagram.com/whiteswan_events/">Ask for this look</a><button class="ar" id="vn" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><button id="shut" aria-label="Close photo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <script src="js/page-flip.browser.js"></script>
 <script>
@@ -162,7 +165,7 @@ const sizeUp=()=>{const vw=innerWidth,H=innerHeight,cl=document.documentElement.
   const h=wide||spread?640:phone?Math.max(640,Math.min(790,Math.round(vh/vw*390))):720;
   const w=Math.floor(wide?Math.min(420,vw-220):spread?Math.min(vw*.94,2*vh*390/h):Math.min(vw,vh*390/h));
   document.documentElement.style.setProperty('--ph',h+'px');document.documentElement.style.setProperty('--bw',w+'px');return h;};
-const PH=sizeUp(),CH=Math.min(400,PH-270),CW=Math.round(CH*2/3),CR=Math.round(CW*1.27);
+const PH=sizeUp(),CH=Math.min(400,PH-290),CW=Math.round(CH*2/3),CR=Math.round(CW*1.27);
 
 /* ---------- photos and words: title, line, focus ---------- */
 const D={
@@ -201,25 +204,25 @@ const PAGES=[
 `<div class="pg gold on-gold"><h2 class="rv" style="font-size:54px;line-height:.98;letter-spacing:-.03em">We create,<br>you celebrate</h2><p class="lead rv" style="--d:1;font-size:19px;line-height:1.35;margin-top:16px">One team from Udupi for events, decor, design and execution.</p><div style="position:relative;flex:1;min-height:0;margin:24px -32px -28px 40px"><img class="fill" src="img/a6205.webp" alt="A grandmother blessing the bride beside a blue tub" style="object-position:50% 62%"></div></div>`,
 `<div class="pg idx"><button class="ph" data-id="wed" data-set="${MAKE}" aria-label="Open the photo">${im('wed','id="mi"')}</button><h2 class="rv" style="padding:22px 32px 0;font-size:38px">What we make</h2><ul class="rv" style="--d:1">${MAKE.map((k,i)=>`<li><button data-mk="${k}"${i?'':' class="on"'} aria-pressed="${!i}">${D[k][0]}</button></li>`).join('')}</ul></div>`,
 
-`<div class="pg dark"><img class="fill" src="img/walk.webp" alt="${D.walk[1]}" style="object-position:50% 45%">${Z('walk')}<div class="say"><h2 class="rv">Walk in under the flowers</h2></div></div>`,
+`<div class="pg dark shade"><img class="fill" src="img/walk.webp" alt="${D.walk[1]}" style="object-position:50% 45%">${Z('walk')}<div class="say"><h2 class="rv">Walk in under the flowers</h2></div></div>`,
 `<div class="pg dark" id="stg"><div class="big grab" data-stage>${ST.map((x,i)=>`<div class="sl${i?'':' on'}"><img class="${x[4]?'still':'pan'}" src="img/${x[0]}.webp" alt="${x[1]}. ${x[2]}" ${x[4]?`style="object-position:${x[4]}"`:''}></div>`).join('')}</div><div class="say top"><h2 class="rv" style="font-size:36px;line-height:46px">Choose your stage</h2></div>${Z('s9489',STK)}<div class="inf"><div class="nm"><h3 id="sn"></h3><span id="sc"></span></div><p id="sd"></p><p id="sb"></p><div class="ths">${ST.map((x,i)=>`<button data-th="${i}" aria-label="See ${x[1]}"><img src="img/t${x[0].slice(1)}.webp" alt=""></button>`).join('')}</div><div class="act"><button id="ch" class="btn b-gold">Choose this stage</button><a id="sm" class="btn b-gold" href="sms:+919686429687">Send my choice</a></div></div></div>`,
 
 `<div class="pg dark">${VID('haldi')}<div class="say top"><h2 class="rv">Haldi, splash and all</h2><p class="rv" style="--d:1">A real moment from our own film.</p></div></div>`,
-`<div class="pg"><h2 class="rv">The rituals</h2><p class="rv" style="--d:1;color:var(--mute);margin-top:4px">Tap a photo to open it.</p>${SHOTS('rit',['w9490','w6026','w6014','w1028'])}</div>`,
+`<div class="pg plain"><h2 class="rv">The rituals</h2><p class="rv" style="--d:1;color:var(--mute);margin-top:4px">Tap a photo to open it.</p>${SHOTS('rit',['w9490','w6026','w6014','w1028'])}</div>`,
 
 `<div class="pg dark" id="lamp"><img class="fill" src="img/palm.webp" alt="A flower-topped stage with a gold sofa under palm trees" style="object-position:50% 70%"><div id="dark"></div><div class="say top"><h2 class="rv">A stage under the palms</h2></div><button class="btn b-white" data-lamp>Switch on the lights</button></div>`,
 `<div class="pg dark">${VID('fire')}<div class="grab" data-boom style="position:absolute;inset:0;z-index:4"></div><canvas class="cv"></canvas><div class="say"><h2 class="rv">Tap the sky</h2><p class="rv" style="--d:1">Our own film. Tap to add more fireworks.</p></div></div>`,
 
-`<div class="pg red"><h2 class="rv">Spin the carousel</h2><p class="rv" style="--d:1;margin-top:6px">Drag it round, then tap a photo.</p><div class="grab sc" data-spin><div class="ring" style="width:${CW}px;height:${CH}px">${RING.map((k,i)=>`<div data-p="${k}" style="transform:rotateY(${i*45}deg) translateZ(${CR}px)">${im(k)}</div>`).join('')}</div></div><h3 id="rn"></h3></div>`,
+`<div class="pg red"><h2 class="rv" style="font-size:39px;white-space:nowrap">Spin the carousel</h2><p class="rv" style="--d:1;margin-top:6px">Drag it round, then tap a photo.</p><div class="grab sc" data-spin><div class="ring" style="width:${CW}px;height:${CH}px">${RING.map((k,i)=>`<div data-p="${k}" style="transform:rotateY(${i*45}deg) translateZ(${CR}px)">${im(k)}</div>`).join('')}</div></div><h3 id="rn"></h3></div>`,
 `<div class="pg dark" style="background:var(--white)">${SHOTS('kid',['k3058','k1857','k9716','k3416'])}<div class="say top" style="background:linear-gradient(rgba(24,26,58,.5),transparent)"><h2 class="rv">Little ones first</h2></div></div>`,
 
-`<div class="pg dark">${VID('petal')}<div class="say"><h2 class="rv">A shower of petals</h2><p class="rv" style="--d:1">The couple steps out, and the sky turns red.</p></div></div>`,
+`<div class="pg dark shade">${VID('petal')}<div class="say"><h2 class="rv">A shower of petals</h2><p class="rv" style="--d:1">The couple steps out, and the sky turns red.</p></div></div>`,
 `<div class="pg gold on-gold"><h2 class="rv" style="font-size:50px;letter-spacing:-.03em;white-space:nowrap">Save your date</h2><p class="lead rv" id="pick" style="--d:1">${PICK0}</p><dl class="ask rv" style="--d:2">${[['When','The date, and morning or night'],['What','Wedding, haldi, birthday or company event'],['Where','A hall, a lawn, a beach or your home'],['Who','How many guests you expect']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><a class="btn b-ink" href="tel:+919686429687">Call 96864 29687</a><a class="btn b-line" style="margin-top:8px" ${IG}>Find us on Instagram</a><p class="cred">Photos and films: @prashanth_kotian_photography_, @sp_._photography_._, @flyxcaptures, @reelon.ig and White Swan Events.</p></div>`,
 
-`<div class="pg red" style="align-items:center;justify-content:space-between;text-align:center;padding:64px 32px 32px"><img src="img/logo.webp" width="1232" height="724" alt="White Swan Events" style="width:270px;height:auto"><div><div style="width:176px;margin:0 auto;padding:14px;background:#fff">${QR}</div><p style="margin-top:14px">Scan for @whiteswan_events</p></div><a class="btn b-gold" style="align-self:stretch" ${IG}>See us on Instagram</a></div>`
+`<div class="pg red" style="align-items:center;justify-content:space-between;text-align:center;padding:64px 32px 32px"><div style="margin:auto 0"><div style="width:206px;margin:0 auto;padding:14px;background:#fff">${QR}</div><p style="margin-top:14px">Scan for @whiteswan_events</p></div><a class="btn b-gold" style="align-self:stretch" ${IG}>See us on Instagram</a></div>`
 ];
 const book=$('#book');
-PAGES.forEach((h,i)=>{const d=document.createElement('div');d.className='page';if(i===0||i===PAGES.length-1)d.dataset.density='hard';d.innerHTML=`<div class="pc">${i>0?h.replace(/(<img[^>]*?) src="/g,'$1 data-s="'):h}</div>`;book.append(d);});
+PAGES.forEach((h,i)=>{const d=document.createElement('div');d.className='page';if(i===0||i===PAGES.length-1)d.dataset.density='hard';if(i>0)h=h.replace('<div class="pg','<div class="pg lgp').replace('>','><button class="tl" aria-label="White Swan Events, go to the first page"><img src="img/logo.webp" width="1232" height="724" alt=""></button>');d.innerHTML=`<div class="pc">${i>0?h.replace(/(<img[^>]*?) src="/g,'$1 data-s="'):h}</div>`;book.append(d);});
 const pages=$$('#book .page');
 let at0=0;try{at0=Math.max(0,Math.min(pages.length-1,+sessionStorage.getItem('ws-page')||0));sessionStorage.removeItem('ws-page');}catch(e){}
 const fetchImgs=p=>$$('img[data-s]',p).forEach(m=>{m.src=m.dataset.s;m.removeAttribute('data-s');});
@@ -311,7 +314,7 @@ const scale=()=>book.style.setProperty('--s',pf.getBoundsRect().pageWidth/390);
 const seat=(i,land)=>{$('#turns').classList.toggle('closed',land&&(i===0||i===pages.length-1));$('#shift').classList.toggle('at-start',land&&i===0);$('#shift').classList.toggle('at-end',land&&i===pages.length-1);};
 const upd=()=>{const i=pf.getCurrentPageIndex(),N=pages.length,land=pf.getOrientation()==='landscape';seat(i,land);
   $('#prev').disabled=i===0;$('#next').disabled=i===N-1;
-  $('#ui').classList.toggle('at-cover',i===0);$('#count').textContent=i===0||i===N-1?'':land?`${i+1}–${i+2} of ${N}`:`${i+1} of ${N}`;setLive();};
+  $('#count').textContent=i===0||i===N-1?'':land?`${i+1}–${i+2} of ${N}`:`${i+1} of ${N}`;setLive();};
 /* the closed book slides to the middle of the table as it opens */
 const turn=d=>{if(!pf)return;const i=pf.getCurrentPageIndex(),land=pf.getOrientation()==='landscape';if(land&&((d>0&&i===0)||(d<0&&i===pages.length-1)))seat(1,land);d>0?pf.flipNext():pf.flipPrev();};
 const start=()=>{if(started)return;started=true;
@@ -332,7 +335,7 @@ const start=()=>{if(started)return;started=true;
   $('#open').addEventListener('click',()=>turn(1));
   $('#load').classList.add('done');requestAnimationFrame(loop);};
 firstIn.then(()=>setTimeout(start,150));setTimeout(start,6000);
-$('#next').onclick=()=>turn(1);$('#prev').onclick=()=>turn(-1);$('#home').onclick=()=>pf&&pf.getCurrentPageIndex()&&pf.flip(0);
+$('#next').onclick=()=>turn(1);$('#prev').onclick=()=>turn(-1);addEventListener('click',e=>{if(e.target.closest('.tl')&&pf&&pf.getCurrentPageIndex())pf.flip(0);},true);
 
 /* ---------- photo viewer: swipe between photos, tap to zoom ---------- */
 const V=$('#view'),vi=$('#vi'),vin=$('#view .in');let from=null,set=[],at=0,dragged=false;
