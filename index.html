@@ -117,6 +117,9 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 #ui{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:64px;margin:0 auto;max-width:440px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#fff;z-index:100}
 .spread #count{min-width:112px}.spread #ui{max-width:var(--bw);height:72px;padding:0;bottom:6px}
 #home{justify-self:start;height:52px;display:grid;place-items:center}#home img{height:46px;width:auto}
+/* the cover carries the logo itself, top left */
+.at-cover #home{visibility:hidden}
+.pg.cov .hd{text-align:left;align-items:flex-start;justify-items:start}.pg.cov .hd h1{margin:0}.pg.cov .hd h1 img{width:158px;height:auto;margin:0}.pg.cov .hd p{margin:12px 0 0;max-width:230px;font-size:16px;line-height:1.35}
 #count{min-width:74px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
 #call{justify-self:end;min-height:44px;padding:0 20px;font-size:16px}
 
@@ -144,7 +147,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 <div id="load" role="status" aria-label="Opening the catalogue"><img src="img/logo.webp" width="1232" height="724" alt="White Swan Events"></div>
 <main class="stage"><div class="wrap"><div class="shift" id="shift"><div id="book"></div></div></div></main>
 <div id="turns"><button id="prev" class="turn" aria-label="Previous page" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" class="turn" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<nav id="ui" aria-label="Catalogue"><button id="home" aria-label="Go to the cover"><img src="img/logo.webp" width="1232" height="724" alt=""></button><span id="count" aria-live="polite">Cover</span><a id="call" class="btn b-gold" href="tel:+919686429687" aria-label="Call 96864 29687">Call</a></nav>
+<nav id="ui" class="at-cover" aria-label="Catalogue"><button id="home" aria-label="Go to the cover"><img src="img/logo.webp" width="1232" height="724" alt=""></button><span id="count" aria-live="polite"></span><a id="call" class="btn b-gold" href="tel:+919686429687" aria-label="Call 96864 29687">Call</a></nav>
 <div id="view" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="in"><img id="vi" alt=""></div><div class="cap"><h3 id="vt"></h3><p id="vd"></p><div class="row"><button class="ar" id="vp" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><a class="btn b-gold" target="_blank" rel="noopener" href="https://www.instagram.com/whiteswan_events/">Ask for this look</a><button class="ar" id="vn" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><button id="shut" aria-label="Close photo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <script src="js/page-flip.browser.js"></script>
 <script>
@@ -308,7 +311,7 @@ const scale=()=>book.style.setProperty('--s',pf.getBoundsRect().pageWidth/390);
 const seat=(i,land)=>{$('#turns').classList.toggle('closed',land&&(i===0||i===pages.length-1));$('#shift').classList.toggle('at-start',land&&i===0);$('#shift').classList.toggle('at-end',land&&i===pages.length-1);};
 const upd=()=>{const i=pf.getCurrentPageIndex(),N=pages.length,land=pf.getOrientation()==='landscape';seat(i,land);
   $('#prev').disabled=i===0;$('#next').disabled=i===N-1;
-  $('#count').textContent=i===0?'Cover':i===N-1?'Back':land?`${i+1}–${i+2} of ${N}`:`${i+1} of ${N}`;setLive();};
+  $('#ui').classList.toggle('at-cover',i===0);$('#count').textContent=i===0||i===N-1?'':land?`${i+1}–${i+2} of ${N}`:`${i+1} of ${N}`;setLive();};
 /* the closed book slides to the middle of the table as it opens */
 const turn=d=>{if(!pf)return;const i=pf.getCurrentPageIndex(),land=pf.getOrientation()==='landscape';if(land&&((d>0&&i===0)||(d<0&&i===pages.length-1)))seat(1,land);d>0?pf.flipNext():pf.flipPrev();};
 const start=()=>{if(started)return;started=true;
