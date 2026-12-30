@@ -39,6 +39,8 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 /* a page with a film stays awake while hidden, so the film never has to start cold */
 .vp[style*="display: none"]{display:block!important;position:absolute;left:0;top:0;width:100%;height:100%;opacity:0!important;z-index:-1!important;pointer-events:none!important}
 
+/* films play by themselves: never show a play button, never react to a touch */
+video{pointer-events:none}video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
 /* pages */
 .pg{position:absolute;inset:0;padding:32px 32px 28px;display:flex;flex-direction:column;overflow:hidden}
 .dark{color:#fff;background:var(--leaf)}.gold{background:var(--marigold)}.red{background:var(--kumkum);color:#fff}
@@ -228,7 +230,7 @@ const PAGES=[
 `<div class="pg dark shade walk"><img class="fill back" src="img/walk.webp" alt="" style="object-position:50% 45%"><img class="fill iris" src="img/walk.webp" alt="${D.walk[1]}" style="object-position:50% 45%"><span class="ringo"></span><span class="ringo"></span>${Z('walk')}<div class="say"><h2 class="rv">Every step, in&nbsp;bloom</h2><p class="rv" style="--d:3">Kindly walk slowly. The flowers are watching.</p></div></div>`,
 `<div class="pg dark" id="stg"><h2 class="rv sth">Find your<br>forever spot</h2><div class="big grab" data-stage>${ST.map((x,i)=>`<div class="sl${i?'':' on'}"><img class="${x[4]?'still':'pan'}" src="img/${x[0]}.webp" alt="${x[1]}. ${x[2]}" ${x[4]?`style="object-position:${x[4]}"`:''}></div>`).join('')}</div>${Z('s9489',STK)}<div class="inf"><div class="nm"><h3 id="sn"></h3><span id="sc"></span></div><p id="sd"></p><p id="sb"></p><div class="ths">${ST.map((x,i)=>`<button data-th="${i}" aria-label="See ${x[1]}"><img src="img/t${x[0].slice(1)}.webp" alt=""></button>`).join('')}</div><div class="act"><button id="ch" class="btn b-gold">Choose this stage</button><a id="sm" class="btn b-gold" href="sms:+919686429687">Send my choice</a></div></div></div>`,
 
-`<div class="pg dark">${VID('haldi')}<div class="say top"><h2 class="rv">Yellow looks good on you</h2><p class="rv" style="--d:1">The only stain worth framing.</p></div></div>`,
+`<div class="pg dark">${VID('yellow')}<div class="say top"><h2 class="rv">Yellow looks good on you</h2><p class="rv" style="--d:1">The only stain worth framing.</p></div></div>`,
 `<div class="pg plain"><h2 class="rv" style="font-size:36px;line-height:46px;white-space:nowrap">Blessed, then teased</h2><p class="rv" style="--d:1;color:var(--mute);margin-top:4px">Elders bless, cousins plot. Tap a photo.</p>${SHOTS('rit',['w9490','w6026','w6014','w1028'])}</div>`,
 
 `<div class="pg dark" id="lamp"><img class="fill" src="img/lawn.webp" alt="White chairs and blue tables under strings of warm bulbs" style="object-position:47% 50%"><div id="dark"></div><div class="say top"><h2 class="rv">We hung the stars ourselves</h2><p class="rv" style="--d:3">Kindly do the honours.</p></div><button class="btn b-white" data-lamp>Switch on the lights</button></div>`,
@@ -237,7 +239,7 @@ const PAGES=[
 `<div class="pg red"><h2 class="rv" style="font-size:39px;white-space:nowrap">Love goes round</h2><p class="rv" style="--d:1;margin-top:6px">And round. Drag it, then tap a photo.</p><div class="grab sc" data-spin><div class="ring" style="width:${CW}px;height:${CH}px">${RING.map((k,i)=>`<div data-p="${k}" style="transform:rotateY(${i*45}deg) translateZ(${CR}px)">${im(k)}</div>`).join('')}</div></div><h3 id="rn"></h3></div>`,
 `<div class="pg dark" style="background:var(--white)">${SHOTS('kid',['k3058','k1857','k9716','k3416'])}<div class="say top" style="background:linear-gradient(rgba(24,26,58,.5),transparent)"><h2 class="rv">Small feet, big&nbsp;party</h2><p class="rv" style="--d:3">Naps permitted at any time.</p></div></div>`,
 
-`<div class="pg dark shade">${VID('petal')}<div class="say"><h2 class="rv">Pardon the&nbsp;petals</h2><p class="rv" style="--d:1">They insisted on attending.</p></div></div>`,
+`<div class="pg dark shade">${VID('petals')}<div class="say"><h2 class="rv">Pardon the&nbsp;petals</h2><p class="rv" style="--d:1">They insisted on attending.</p></div></div>`,
 `<div class="pg gold on-gold"><h2 class="rv" style="font-size:50px;letter-spacing:-.03em;white-space:nowrap">Save your date</h2><p class="lead rv" id="pick" style="--d:1">${PICK0}</p><dl class="ask rv" style="--d:2">${[['When','The date, and morning or night'],['What','Wedding, haldi, birthday or company event'],['Where','A hall, a lawn, a beach or your home'],['Who','How many guests you expect']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><a class="btn b-ink" href="tel:+919686429687">Call 96864 29687</a><a class="btn b-line" style="margin-top:8px" ${IG}>Find us on Instagram</a><p class="cred">Photos and films: @prashanth_kotian_photography_, @sp_._photography_._, @flyxcaptures, @reelon.ig and White Swan Events.</p></div>`,
 
 `<div class="pg red" style="align-items:center;justify-content:space-between;text-align:center;padding:64px 32px 32px"><div style="margin:auto 0"><h2 class="rv" style="font-size:42px;line-height:1.04;margin-bottom:26px">See you at<br>the mandap</h2><p class="rv" style="--d:3;font-size:19px;margin:-14px 0 22px">Kindly come hungry.</p><div style="width:206px;margin:0 auto;padding:14px;background:#fff">${QR}</div><p style="margin-top:14px">Scan for @whiteswan_events</p></div><a class="btn b-gold" style="align-self:stretch" ${IG}>See us on Instagram</a></div>`
@@ -331,16 +333,27 @@ const setLive=()=>{const i=pf.getCurrentPageIndex(),land=pf.getOrientation()==='
   live=L;films.sync(L);ticks=L.flatMap(p=>$$('[data-spin]',p));};
 /* ---------- films: ready before their page, playing while the page turns ---------- */
 /* weak signal: the small versions; also when someone reaches a film before it has come down */
-const lite=u=>u.replace('reel-','lite-'),mbps=()=>{const c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return 1;const r=performance.getEntriesByType('resource').filter(x=>/cover-couple|a\d{4}|walk/.test(x.name)&&x.encodedBodySize>60000&&x.responseEnd>x.responseStart+20);if(!r.length)return 0;const b=r.reduce((a,x)=>a+x.encodedBodySize,0),t=Math.max(...r.map(x=>x.responseEnd))-Math.min(...r.map(x=>x.responseStart));return b*8/t/1000;},slow=()=>{const m=mbps();return m>0&&m<6;};
+const lite=u=>u.replace('reel-','lite-'),mbps=()=>{const c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return 1;const r=performance.getEntriesByType('resource').filter(x=>/cover-couple|a\d{4}|walk/.test(x.name)&&x.encodedBodySize>60000&&x.responseEnd>x.responseStart+20);if(!r.length)return 0;const b=r.reduce((a,x)=>a+x.encodedBodySize,0),t=r.map(x=>[x.responseStart,x.responseEnd]).sort((a,b)=>a[0]-b[0]).reduce((o,[a,z])=>[o[0]+Math.max(0,z-Math.max(a,o[1])),Math.max(z,o[1])],[0,0])[0]||1;return b*8/t/1000;},slow=()=>{const m=mbps();return m>0&&m<6;};
 const films=(()=>{const all=pages.flatMap((p,i)=>$$('video',p).map(v=>({v,i,p,u:v.dataset.src,want:false})));let busy=null;
   all.forEach(f=>{f.p.classList.add('vp');f.v.muted=true;f.v.defaultMuted=true;f.v.playsInline=true;
     f.v.addEventListener('error',()=>{if(f.v.src.startsWith('blob:')){f.v.src=f.u;f.want&&play(f);}});});
-  const play=f=>{if(!f.v.src){if(busy&&busy.f===f){if(busy.l)return;busy.c.abort();}f.v.preload='auto';f.v.src=mbps()>=12?f.u:lite(f.u);}if(f.v.paused){const q=f.v.play();q&&q.then(()=>{if(!f.want)rest(f);}).catch(()=>{});}};
-  const rest=f=>{if(!f.v.paused)f.v.pause();if(f.v.currentTime>.05)try{f.v.currentTime=0;}catch(e){}};
+  let rate=0;const put=(f,u)=>{f.got=true;f.v.src=u;f.v.preload='auto';};
+  /* phones that block films (Low Power Mode): show the clip as a moving picture instead. Safari can do that */
+  const stand=f=>{if(f.pic||!f.want||!/^((?!chrome|android).)*safari|iphone|ipad/i.test(navigator.userAgent))return;const m=f.pic=new Image();m.className='fill';m.alt='';m.onerror=()=>{m.remove();};m.src=lite(f.u);m.onload=()=>{if(f.v.paused)f.v.after(m);};};
+  const play=f=>{if(!f.v.src){if(busy&&busy.f===f&&busy.l)return;f.v.preload='auto';f.v.src=lite(f.u);}
+    if(f.v.paused){const q=f.v.play();q&&q.then(()=>{if(f.pic){f.pic.remove();f.pic=null;}if(!f.want)rest(f);}).catch(e=>{if(e.name==='NotAllowedError'&&live.includes(f.p))stand(f);});}};
+  const rest=f=>{if(!f.v.paused)f.v.pause();if(f.next){put(f,f.next);f.next=null;}else if(f.v.currentTime>.05)try{f.v.currentTime=0;}catch(e){}};
   const set=ps=>all.forEach(f=>{f.want=ps.includes(f.p);});
-  /* download the whole clip, nearest page first, and decode its first picture */
-  const load=async()=>{for(;;){const i=pf?pf.getCurrentPageIndex():0,f=all.filter(x=>!x.v.src&&!x.bad).sort((x,y)=>(x.i<i?99:x.i-i)-(y.i<i?99:y.i-i))[0];if(!f)return;const c=new AbortController();const l=slow();busy={f,c,l};
-      try{const r=await fetch(l?lite(f.u):f.u,{signal:c.signal});if(!r.ok)throw 0;const b=await r.blob();if(!f.v.src){f.v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));f.v.preload='auto';play(f);}}catch(e){f.bad=true;if(!f.v.src&&!c.signal.aborted){f.v.preload='auto';f.v.src=f.u;}}busy=null;}};
+  /* the first touch anywhere (the swipe that opens the book) gives every film leave to play on its own later */
+  const free=()=>all.forEach(f=>{if(f.free)return;if(!f.v.src){f.v.load();f.free=true;return;}const q=f.v.play();f.free=true;q&&q.then(()=>{if(!f.want)rest(f);}).catch(e=>{if(e.name==='NotAllowedError')f.free=false;});});
+  ['touchend','pointerup','click','keydown'].forEach(n=>addEventListener(n,free,true));
+  /* started on the light copy: change to the sharp one where the clip begins again */
+  all.forEach(f=>{let l=0;f.v.addEventListener('timeupdate',()=>{const t=f.v.currentTime;if(f.next&&t<l){const u=f.next;f.next=null;put(f,u);f.want&&play(f);}l=t;});});
+  /* download the whole clip, nearest page first */
+  const load=async()=>{for(;;){const i=pf?pf.getCurrentPageIndex():0,f=all.filter(x=>!x.got&&!x.next&&!x.bad).sort((x,y)=>(x.i<i?99:x.i-i)-(y.i<i?99:y.i-i))[0];if(!f)break;const l=slow();busy={f,l};f.l=l;
+      try{const t0=performance.now(),r=await fetch(l?lite(f.u):f.u);if(!r.ok)throw 0;const d=await r.blob();rate=d.size*8/(performance.now()-t0)/1000;const u=URL.createObjectURL(new Blob([d],{type:'video/mp4'}));if(f.v.src&&f.want)f.next=u;else{put(f,u);play(f);}}catch(e){f.bad=true;if(!f.v.src){f.v.preload='auto';f.v.src=lite(f.u);f.want&&play(f);}}busy=null;}
+    /* everything plays: now bring the sharp copies for those that began with the light one */
+    for(const f of all.filter(x=>x.l&&!x.bad)){if(rate<2.5)return;try{const r=await fetch(f.u);if(!r.ok)throw 0;const u=URL.createObjectURL(new Blob([await r.blob()],{type:'video/mp4'}));if(f.want)f.next=u;else put(f,u);}catch(e){return;}}};
   const wake=()=>{if(!document.hidden)all.forEach(f=>f.want&&f.v.paused&&play(f));};
   setInterval(wake,400);document.addEventListener('visibilitychange',wake);addEventListener('pageshow',wake);addEventListener('pointerup',wake);
   return{load,sync(ps){set(ps);all.forEach(f=>f.want?play(f):rest(f));},
