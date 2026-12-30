@@ -27,7 +27,7 @@ h1,h2,h3{font-family:Bodoni,Didot,Georgia,serif;font-weight:500;line-height:1.02
 h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter-spacing:-.01em}
 
 /* the book on its table */
-.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom;padding:env(safe-area-inset-top,0px) 0 calc(64px + env(safe-area-inset-bottom,0px))}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom;padding:env(safe-area-inset-top,0px) 0 calc(46px + env(safe-area-inset-bottom,0px))}
 .spread .stage{padding:28px 0 84px}
 .wrap{position:relative;width:var(--bw,390px)}
 .shift{transition:transform .8s var(--ease)}.shift.at-start{transform:translateX(-25%)}.shift.at-end{transform:translateX(25%)}
@@ -62,6 +62,23 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 .tl img{filter:drop-shadow(0 1px 5px rgba(0,0,0,.45))}.lgp .say.top{padding-top:86px}
 .idx .ph::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(6,14,10,.75),rgba(6,14,10,.4) 55%,transparent)}
 .gold .tl img,.plain .tl img{filter:brightness(0)}
+/* headings arrive word by word */
+h2.rv{opacity:1;animation:none!important}.w{display:inline-block;opacity:0}
+.live .w{animation:word .75s var(--ease) both;animation-delay:calc(var(--i)*170ms + 350ms)}
+@keyframes word{from{opacity:0;transform:translateY(.45em) scale(.94);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+.live .rv:not(h2){animation-delay:calc(var(--d,0)*80ms + 650ms)}
+.page.set .w,.page.set .dz{animation:none!important;opacity:1!important}
+/* first page: everything drops in and lands */
+.dz{opacity:0}.live .dz{animation:drop .95s both;animation-delay:calc(var(--z)*150ms + 250ms)}
+@keyframes drop{0%{opacity:0;transform:translateY(var(--h,-420px)) scale(1.06);animation-timing-function:cubic-bezier(.5,0,.9,.5)}14%{opacity:1}52%{transform:translateY(0) scale(1.03,.95);animation-timing-function:cubic-bezier(.2,.6,.4,1)}70%{transform:translateY(-22px) scale(.99,1.02);animation-timing-function:cubic-bezier(.6,0,.8,.4)}86%{transform:translateY(0) scale(1.01,.985)}100%{opacity:1;transform:none}}
+.cov .fill{transform-origin:50% 70%}.live.page .cov .fill{animation:land 1.9s var(--ease) both}@keyframes land{from{transform:scale(1.22);filter:brightness(.45)}to{transform:none;filter:none}}
+.hit{position:absolute;left:50%;top:104px;width:270px;height:270px;margin:-135px 0 0 -135px;border-radius:50%;border:2px solid #F8CB6C;opacity:0;pointer-events:none}.live .hit{animation:hit 1s ease-out .72s both}@keyframes hit{0%{opacity:0;transform:scale(.35)}15%{opacity:.9}100%{opacity:0;transform:scale(1.75)}}
+/* the flower walk opens in a circle */
+.walk .back{filter:brightness(.3) blur(5px);transform:scale(1.05)}
+.live .walk .iris{animation:iris 2.1s cubic-bezier(.45,.05,.2,1) .35s both,stroll 14s ease-in-out 2.4s infinite alternate}
+@keyframes iris{0%{clip-path:circle(0 at 50% 54%)}38%{clip-path:circle(20% at 50% 54%)}52%{clip-path:circle(18% at 50% 54%)}100%{clip-path:circle(75% at 50% 54%)}}@keyframes stroll{from{transform:none}to{transform:scale(1.13)}}.walk .iris{transform-origin:50% 54%}
+.ringo{position:absolute;left:50%;top:54%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:2px solid #F8CB6C;opacity:0;pointer-events:none;z-index:2}.live .ringo{animation:ringo 2.300s cubic-bezier(.45,.05,.2,1) .35s both}.live .ringo+.ringo{animation-delay:.75s}
+@keyframes ringo{0%{opacity:0;transform:scale(.05)}20%{opacity:1}100%{opacity:0;transform:scale(3.4)}}
 /* cover */
 .cov{text-align:center;color:#fff;background:#0A0616}
 .cov .fill{object-position:50% 100%;height:calc(100% - 62px);color:transparent}
@@ -72,9 +89,11 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 /* what we make */
 .idx{padding:0}.idx .ph{flex:1;min-height:0;position:relative;overflow:hidden;display:block;width:100%}
 .idx .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.idx ul{list-style:none;padding:14px 32px 16px}
-.idx li button{display:block;width:100%;height:42px;font:500 27px/42px Bodoni,Didot,serif;font-optical-sizing:none;font-variation-settings:"opsz" 28;letter-spacing:-.012em;color:#6A776F;transition:color .25s,transform .35s var(--ease)}
-.idx li .on{color:var(--ink);transform:translateX(18px)}.idx li button::before{content:"";position:absolute;left:-18px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--marigold);transform:scale(0);transition:transform .3s var(--ease)}.idx li .on::before{transform:none}
+.idx ul{list-style:none;padding:6px 24px 12px 32px;display:grid;grid-template:repeat(4,auto)/1fr 1.12fr;grid-auto-flow:column;column-gap:10px}
+.idx .ph img{animation:kb 8s ease-out both}@keyframes kb{from{transform:none}to{transform:scale(1.09)}}
+.idx li button{display:block;position:relative;width:100%;height:42px;font:500 21.500px/42px Bodoni,Didot,serif;font-optical-sizing:none;font-variation-settings:"opsz" 28;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
+.live .idx li button:not(.on){animation:breathe 3.200s ease-in-out infinite;animation-delay:calc(var(--n)*.22s)}@keyframes breathe{0%,55%,100%{color:#13231B;opacity:1}28%{color:#B4761A;opacity:.32}}
+.idx li .on{color:var(--kumkum)}.idx li button::after{content:"";position:absolute;left:0;bottom:5px;width:34px;height:3px;background:var(--marigold);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}.idx li .on::after{transform:none}
 #mc{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:44px 32px 14px;color:#fff;text-align:left;font-size:18px;line-height:1.25;background:linear-gradient(transparent,rgba(6,14,10,.8))}
 /* photo groups */
 .shots{position:absolute;left:0;right:0;bottom:0;display:grid;gap:4px}
@@ -91,7 +110,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 .ring>div{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:absolute;inset:0;overflow:hidden;background:#3C0B14}.ring img{width:100%;height:100%;object-fit:cover}
 #rn{text-align:center;min-height:29px}
 /* choose your stage */
-#stg{padding:0}#stg .big{flex:1;min-height:0;overflow:hidden;background:#081510}
+#stg{padding:0!important}#stg .big{flex:1;min-height:0;overflow:hidden;background:#081510}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity .6s}.sl.on{opacity:1;z-index:1}.sl img{height:100%;pointer-events:none}
 .still{width:100%;object-fit:cover}.pan{width:auto;max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%)}.live .sl.on .pan{animation:pan 16s ease-in-out infinite}
 @keyframes pan{0%,14%,100%{transform:translateX(-50%)}36%,46%{transform:translateX(calc(-1*var(--l,50%)))}72%,84%{transform:translateX(calc(-1*var(--r,50%)))}}
@@ -101,7 +120,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 .ths{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:12px 0}.ths button{height:50px;overflow:hidden;position:relative}.ths img{width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.55;transition:opacity .3s}.ths .on img{opacity:1}.ths .on{box-shadow:0 0 0 2px var(--marigold)}
 .ths .got::after{content:"";position:absolute;right:3px;bottom:3px;width:20px;height:20px;border-radius:50%;background:var(--marigold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313231B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
 .act{display:flex;gap:8px}.act .btn{flex:1;min-height:50px;padding:0 10px}#sm{display:none}.act.got #sm{display:flex}.act.got #ch{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
-#stg .say.top{padding-top:76px}
+.sth{height:92px;padding:17px 0 0 158px;font-size:29px;line-height:1.02;letter-spacing:-.01em;flex:none}#stg .zoom{top:104px}
 /* lights */
 #dark{position:absolute;inset:0;background:#03070A;opacity:.76;z-index:2}.lit #dark{animation:flick 1.5s linear both}
 @keyframes flick{0%{opacity:.76}10%{opacity:.35}16%{opacity:.82}34%{opacity:.8}42%{opacity:.2}50%{opacity:.6}62%{opacity:.1}100%{opacity:0}}
@@ -112,7 +131,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 .cred{font-size:13px;line-height:1.35;margin-top:14px;overflow-wrap:anywhere}
 
 /* page arrows: an oval on each edge of the book, halfway up. On a phone the screen cuts it in half */
-.turn{--w:48px;position:fixed;z-index:90;top:calc((100% + env(safe-area-inset-top,0px) - 64px - env(safe-area-inset-bottom,0px))/2);width:var(--w);height:80px;margin-top:-40px;border-radius:50%;background:rgba(18,41,31,.86);color:#fff;display:grid;align-items:center;touch-action:none;transition:left .8s var(--ease),right .8s var(--ease),opacity .3s,visibility .3s,background .2s}
+.turn{--w:48px;position:fixed;z-index:90;top:calc((100% + env(safe-area-inset-top,0px) - 46px - env(safe-area-inset-bottom,0px))/2);width:var(--w);height:80px;margin-top:-40px;border-radius:50%;background:rgba(18,41,31,.86);color:#fff;display:grid;align-items:center;touch-action:none;transition:left .8s var(--ease),right .8s var(--ease),opacity .3s,visibility .3s,background .2s}
 .turn::after{content:"";position:absolute;inset:-8px -20px}
 #prev{left:calc(50% - var(--bw)/2 - var(--w)/2);justify-items:end;padding-right:4px}#next{right:calc(50% - var(--bw)/2 - var(--w)/2);justify-items:start;padding-left:4px}
 .turn svg{width:18px;height:18px;stroke-width:2.2}.turn:disabled{opacity:0;visibility:hidden}
@@ -122,11 +141,11 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 .wide .turn{top:50%;touch-action:pan-y}
 
 /* bar under the book */
-#ui{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:64px;margin:0 auto;max-width:440px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#fff;z-index:100}
+#ui{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:46px;margin:0 auto;max-width:440px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#fff;z-index:100}
 .spread #count{min-width:112px}.spread #ui{max-width:var(--bw);height:72px;padding:0;bottom:6px}
 #count{grid-column:2}#call{grid-column:3}
-#count{min-width:74px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
-#call{justify-self:end;min-height:44px;padding:0 20px;font-size:16px}
+#count{min-width:44px;text-align:center;font-size:12px;letter-spacing:.06em;color:#B9C8BF;font-variant-numeric:tabular-nums}
+#call{justify-self:end;position:relative;min-height:32px;padding:0 14px 0 11px;gap:6px;font-size:14px;border-radius:16px}#call::after{content:"";position:absolute;inset:-7px -8px}#call svg{width:15px;height:15px;stroke-width:2}
 
 #load{position:fixed;inset:0;z-index:400;background:var(--leaf);display:grid;place-content:center;transition:opacity .6s,visibility .6s}#load.done{opacity:0;visibility:hidden;pointer-events:none}#load img{width:230px;height:auto}
 
@@ -152,7 +171,7 @@ h2{font-size:46px;letter-spacing:-.02em}h3{font-size:26px;line-height:1.1;letter
 <div id="load" role="status" aria-label="Opening the catalogue"><img src="img/logo.webp" width="1232" height="724" alt="White Swan Events"></div>
 <main class="stage"><div class="wrap"><div class="shift" id="shift"><div id="book"></div></div></div></main>
 <div id="turns"><button id="prev" class="turn" aria-label="Previous page" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" class="turn" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<nav id="ui" aria-label="Catalogue"><span id="count" aria-live="polite"></span><a id="call" class="btn b-gold" href="tel:+919686429687" aria-label="Call 96864 29687">Call</a></nav>
+<nav id="ui" aria-label="Catalogue"><span id="count" aria-live="polite"></span><a id="call" class="btn b-gold" href="tel:+919686429687" aria-label="Call 96864 29687"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a></nav>
 <div id="view" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="in"><img id="vi" alt=""></div><div class="cap"><h3 id="vt"></h3><p id="vd"></p><div class="row"><button class="ar" id="vp" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><a class="btn b-gold" target="_blank" rel="noopener" href="https://www.instagram.com/whiteswan_events/">Ask for this look</a><button class="ar" id="vn" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><button id="shut" aria-label="Close photo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <script src="js/page-flip.browser.js"></script>
 <script>
@@ -171,16 +190,16 @@ const PH=sizeUp(),CH=Math.min(400,PH-290),CW=Math.round(CH*2/3),CR=Math.round(CW
 
 /* ---------- photos and words: title, line, focus ---------- */
 const D={
-wed:['Weddings','Two families walk in. One walks out.','50% 55%'],eng:['Engagements','One small ring. One very big yes.','60% 18%'],hal:['Haldi','Go yellow before you go red.','49% 60%'],dan:['Dance nights','Your uncle has been practising for this.','50% 50%'],sho:['Baby showers','The tiniest guest of honour is on the way.','40% 32%'],bir:['Birthdays','One candle, a hundred cameras.','50% 42%'],
-soc:['Social events','Come as a guest, leave as a cartoon.','50% 30%'],work:['Corporate events','Serious work, beautifully seated.','50% 45%'],
+wed:['Weddings','Two families walk in. One walks out.','50% 55%'],eng:['Engagements','One small ring. One very big yes.','60% 18%'],hal:['Haldi','Kindly wear what you can spare.','49% 60%'],dan:['Dance nights','The uncles have been rehearsing.','50% 50%'],sho:['Baby showers','Guest of honour: running a little late.','40% 32%'],bir:['Birthdays','One candle. A hundred cameras.','50% 42%'],
+soc:['Social events','Arrive as a guest. Leave as a cartoon.','50% 30%'],work:['Corporate events','All points noted. Especially lunch.','50% 45%'],
 r5657:['Jasmine and gold','Fresh flowers from her hair to her hands.','50% 30%'],r9492:['By the pool','Two silks under the palms.','60% 80%'],r4484:['Ivory and rose','A wall of roses behind them.','50% 35%'],r7290:['On the shore','Hand in hand where the waves end.','55% 60%'],r6025:['A family hug','The minute nobody planned.','50% 25%'],r5193:['Sea blue','Paper flowers, blue tables and a sunny drape.','50% 40%'],r7278:['Among the pines','Off her feet, in the evening light.','42% 60%'],r0918:['Under the neon','A walk through glowing arches.','55% 30%'],
-w9490:['The blessing','Family gathers close, hands raised.','45% 70%'],w6026:['The garland','A smile across the garlands.','18% 40%'],w6014:['The first laugh','Even the rituals get funny.','74% 50%'],w1028:['The arrival','Drums, dancing and a canopy of flowers.','50% 40%'],
+w9490:['The blessing','Many hands, one very full heart.','45% 70%'],w6026:['The garland','The only tie he will never loosen.','18% 40%'],w6014:['Find the ring','Two hands, one bowl, zero mercy.','74% 50%'],w1028:['The arrival','The groom has arrived. So has the noise.','50% 40%'],
 k1857:['Baby shower','Sweets piled high for the mother to be.','62% 40%'],k9716:['Cradle ceremony','A silver cradle, lamps and strings of white flowers.','40% 90%'],k3058:['Beach birthday','A first birthday at dusk, lit by bulbs.','50% 100%'],k3416:['Mother to be','A quiet portrait before the big day.','62% 30%'],
 walk:['The flower walk','An aisle of flower arches, chandeliers and lit plants.','50% 45%']};
 const src=k=>`img/${k}.webp`,im=(k,x='')=>`<img src="${src(k)}" alt="${D[k][0]}" style="object-position:${D[k][2]}" ${x}>`;
 const MAKE=['wed','eng','hal','dan','sho','bir','soc','work'];
 const RING=['r5657','r9492','r4484','r7290','r6025','r5193','r7278','r0918'];
-const PICK0='Four answers from you, and we start planning.';
+const PICK0='Before somebody’s cousin books it. Just tell us four things.';
 /* stages: photo, name, line, best for, focus (0 = a wide photo that pans) */
 const ST=[
 ['s9489','Stage of light','Blue beams, gold panels, all eyes on you.','Grand receptions and sangeets',0],
@@ -201,30 +220,32 @@ const IG='target="_blank" rel="noopener" href="https://www.instagram.com/whitesw
 
 /* ---------- pages: cover, six spreads, back cover ---------- */
 const PAGES=[
-`<div class="pg cov"><img class="fill" sizes="(max-width:700px) 100vw,56vh" srcset="img/cover-couple-720.webp 720w,img/cover-couple-1170.webp 1170w,img/cover-couple.webp 1560w" src="img/cover-couple-1170.webp" fetchpriority="high" alt="A couple dancing on a flower-covered stage under fireworks" style="background:url(data:image/webp;base64,UklGRkABAABXRUJQVlA4IDQBAAAQBwCdASoYACsAPt1kpk0opiOiKrgN+RAbiWQAuDGM79d54VXWRI/XJfM7xwx7qgWLpMn/38K7zG0RIBmlpfsAAAD++xNaL5x/kuvb2C04IElOUEOiwjv2oZ+J+oPqENWLumtxEFigO3U27XE/SnJVrjRj5jmiofMk9Vj+zzwKIA9b3G8niBormldpzzElgFbgTVdgoVumqJckmeepZ9PTPrxftkjeqFLgXzSuNvnXvWOsNDn4meRQUXadUveK+o1OCNdLGVnx8xuL2qS3sDCF49w1B4dkNP8lqK44/cNOT55lol5aKcH5SIUTI/SsCuPHc2jp1qM/lm7jR34Yh7G2u9Uz9MWo5PlzyectLeIReYcNos8HLfSMbd5TxRYmhaeNfawQ2igtFKyZO+h0zK+n0wAAAA==) 50% 100%/cover"><div class="hd"><h1><img src="img/logo.webp" width="1232" height="724" alt="White Swan Events"></h1><p class="vow">Swans pair for life.<br>We plan the first day.</p></div><div class="ft"><p class="where">Weddings and events in Udupi, Mangalore, Bangalore and Goa</p><button class="btn b-white" id="open" style="width:100%">${matchMedia('(pointer:coarse)').matches?'Swipe to open':'Open the book'}</button></div></div>`,
+`<div class="pg cov"><img class="fill" sizes="(max-width:700px) 100vw,56vh" srcset="img/cover-couple-720.webp 720w,img/cover-couple-1170.webp 1170w,img/cover-couple.webp 1560w" src="img/cover-couple-1170.webp" fetchpriority="high" alt="A couple dancing on a flower-covered stage under fireworks" style="background:url(data:image/webp;base64,UklGRkABAABXRUJQVlA4IDQBAAAQBwCdASoYACsAPt1kpk0opiOiKrgN+RAbiWQAuDGM79d54VXWRI/XJfM7xwx7qgWLpMn/38K7zG0RIBmlpfsAAAD++xNaL5x/kuvb2C04IElOUEOiwjv2oZ+J+oPqENWLumtxEFigO3U27XE/SnJVrjRj5jmiofMk9Vj+zzwKIA9b3G8niBormldpzzElgFbgTVdgoVumqJckmeepZ9PTPrxftkjeqFLgXzSuNvnXvWOsNDn4meRQUXadUveK+o1OCNdLGVnx8xuL2qS3sDCF49w1B4dkNP8lqK44/cNOT55lol5aKcH5SIUTI/SsCuPHc2jp1qM/lm7jR34Yh7G2u9Uz9MWo5PlzyectLeIReYcNos8HLfSMbd5TxRYmhaeNfawQ2igtFKyZO+h0zK+n0wAAAA==) 50% 100%/cover"><div class="hd"><span class="hit"></span><h1 class="dz" style="--z:0"><img src="img/logo.webp" width="1232" height="724" alt="White Swan Events"></h1><p class="vow dz" style="--z:2">Swans pair for life.<br>We plan the first day.</p></div><div class="ft"><p class="where dz" style="--z:5;--h:-90px">Weddings and events in Udupi, Mangalore, Bangalore and Goa</p><button class="btn b-white dz" id="open" style="width:100%;--z:6;--h:-150px">${matchMedia('(pointer:coarse)').matches?'Swipe to open':'Open the book'}</button></div></div>`,
 
-`<div class="pg gold on-gold"><h2 class="rv" style="font-size:54px;line-height:.98;letter-spacing:-.03em">We create,<br>you celebrate</h2><p class="lead rv" style="--d:1;font-size:19px;line-height:1.35;margin-top:16px">One team from Udupi for events, decor, design and execution.</p><div style="position:relative;flex:1;min-height:0;margin:24px -32px -28px 40px"><img class="fill" src="img/a6205.webp" alt="A grandmother blessing the bride beside a blue tub" style="object-position:50% 62%"></div></div>`,
-`<div class="pg idx"><button class="ph" data-id="wed" data-set="${MAKE}" aria-label="Open the photo">${im('wed','id="mi"')}<span id="mc">${D.wed[1]}</span></button><h2 class="rv" style="padding:22px 32px 0;font-size:38px">Say yes to</h2><ul class="rv" style="--d:1">${MAKE.map((k,i)=>`<li><button data-mk="${k}"${i?'':' class="on"'} aria-pressed="${!i}">${D[k][0]}</button></li>`).join('')}</ul></div>`,
+`<div class="pg gold on-gold"><h2 class="rv" style="font-size:54px;line-height:.98;letter-spacing:-.03em">We create,<br>you celebrate</h2><p class="lead rv" style="--d:1;font-size:19px;line-height:1.35;margin-top:16px">One team from Udupi for events and decor. You bring the love, we bring the ladders.</p><div style="position:relative;flex:1;min-height:0;margin:24px -32px -28px 40px"><img class="fill" src="img/a6205.webp" alt="A grandmother blessing the bride beside a blue tub" style="object-position:50% 62%"></div></div>`,
+`<div class="pg idx"><button class="ph" data-id="wed" data-set="${MAKE}" aria-label="Open the photo">${im('wed','id="mi"')}<span id="mc">${D.wed[1]}</span></button><h2 class="rv" style="padding:16px 32px 0;font-size:34px">Say yes to</h2><ul class="rv" style="--d:1">${MAKE.map((k,i)=>`<li style="--n:${i}"><button data-mk="${k}"${i?'':' class="on"'} aria-pressed="${!i}">${D[k][0]}</button></li>`).join('')}</ul></div>`,
 
-`<div class="pg dark shade"><img class="fill" src="img/walk.webp" alt="${D.walk[1]}" style="object-position:50% 45%">${Z('walk')}<div class="say"><h2 class="rv">Every step, in&nbsp;bloom</h2></div></div>`,
-`<div class="pg dark" id="stg"><div class="big grab" data-stage>${ST.map((x,i)=>`<div class="sl${i?'':' on'}"><img class="${x[4]?'still':'pan'}" src="img/${x[0]}.webp" alt="${x[1]}. ${x[2]}" ${x[4]?`style="object-position:${x[4]}"`:''}></div>`).join('')}</div><div class="say top"><h2 class="rv" style="font-size:33px;line-height:46px;white-space:nowrap">Find your forever spot</h2></div>${Z('s9489',STK)}<div class="inf"><div class="nm"><h3 id="sn"></h3><span id="sc"></span></div><p id="sd"></p><p id="sb"></p><div class="ths">${ST.map((x,i)=>`<button data-th="${i}" aria-label="See ${x[1]}"><img src="img/t${x[0].slice(1)}.webp" alt=""></button>`).join('')}</div><div class="act"><button id="ch" class="btn b-gold">Choose this stage</button><a id="sm" class="btn b-gold" href="sms:+919686429687">Send my choice</a></div></div></div>`,
+`<div class="pg dark shade walk"><img class="fill back" src="img/walk.webp" alt="" style="object-position:50% 45%"><img class="fill iris" src="img/walk.webp" alt="${D.walk[1]}" style="object-position:50% 45%"><span class="ringo"></span><span class="ringo"></span>${Z('walk')}<div class="say"><h2 class="rv">Every step, in&nbsp;bloom</h2><p class="rv" style="--d:3">Kindly walk slowly. The flowers are watching.</p></div></div>`,
+`<div class="pg dark" id="stg"><h2 class="rv sth">Find your<br>forever spot</h2><div class="big grab" data-stage>${ST.map((x,i)=>`<div class="sl${i?'':' on'}"><img class="${x[4]?'still':'pan'}" src="img/${x[0]}.webp" alt="${x[1]}. ${x[2]}" ${x[4]?`style="object-position:${x[4]}"`:''}></div>`).join('')}</div>${Z('s9489',STK)}<div class="inf"><div class="nm"><h3 id="sn"></h3><span id="sc"></span></div><p id="sd"></p><p id="sb"></p><div class="ths">${ST.map((x,i)=>`<button data-th="${i}" aria-label="See ${x[1]}"><img src="img/t${x[0].slice(1)}.webp" alt=""></button>`).join('')}</div><div class="act"><button id="ch" class="btn b-gold">Choose this stage</button><a id="sm" class="btn b-gold" href="sms:+919686429687">Send my choice</a></div></div></div>`,
 
-`<div class="pg dark">${VID('haldi')}<div class="say top"><h2 class="rv">Yellow looks good on you</h2><p class="rv" style="--d:1">A real haldi, from our own film.</p></div></div>`,
-`<div class="pg plain"><h2 class="rv" style="font-size:36px;line-height:46px;white-space:nowrap">Blessed, then teased</h2><p class="rv" style="--d:1;color:var(--mute);margin-top:4px">The rituals. Tap a photo to open it.</p>${SHOTS('rit',['w9490','w6026','w6014','w1028'])}</div>`,
+`<div class="pg dark">${VID('haldi')}<div class="say top"><h2 class="rv">Yellow looks good on you</h2><p class="rv" style="--d:1">The only stain worth framing.</p></div></div>`,
+`<div class="pg plain"><h2 class="rv" style="font-size:36px;line-height:46px;white-space:nowrap">Blessed, then teased</h2><p class="rv" style="--d:1;color:var(--mute);margin-top:4px">Elders bless, cousins plot. Tap a photo.</p>${SHOTS('rit',['w9490','w6026','w6014','w1028'])}</div>`,
 
-`<div class="pg dark" id="lamp"><img class="fill" src="img/palm.webp" alt="A flower-topped stage with a gold sofa under palm trees" style="object-position:50% 70%"><div id="dark"></div><div class="say top"><h2 class="rv">Say it under the palms</h2></div><button class="btn b-white" data-lamp>Switch on the lights</button></div>`,
-`<div class="pg dark shade">${VID('sky')}<div class="grab" data-boom style="position:absolute;inset:0;z-index:4"></div><canvas class="cv"></canvas><div class="say"><h2 class="rv">Even the sky shows up</h2><p class="rv" style="--d:1">Tap the sky to add your own fireworks.</p></div></div>`,
+`<div class="pg dark" id="lamp"><img class="fill" src="img/lawn.webp" alt="White chairs and blue tables under strings of warm bulbs" style="object-position:47% 50%"><div id="dark"></div><div class="say top"><h2 class="rv">We hung the stars ourselves</h2><p class="rv" style="--d:3">Kindly do the honours.</p></div><button class="btn b-white" data-lamp>Switch on the lights</button></div>`,
+`<div class="pg dark shade">${VID('sky')}<div class="grab" data-boom style="position:absolute;inset:0;z-index:4"></div><canvas class="cv"></canvas><div class="say"><h2 class="rv">Even the sky shows up</h2><p class="rv" style="--d:1">It was invited, of course. Tap for more fireworks.</p></div></div>`,
 
-`<div class="pg red"><h2 class="rv" style="font-size:39px;white-space:nowrap">Love goes round</h2><p class="rv" style="--d:1;margin-top:6px">Drag it round, then tap a photo.</p><div class="grab sc" data-spin><div class="ring" style="width:${CW}px;height:${CH}px">${RING.map((k,i)=>`<div data-p="${k}" style="transform:rotateY(${i*45}deg) translateZ(${CR}px)">${im(k)}</div>`).join('')}</div></div><h3 id="rn"></h3></div>`,
-`<div class="pg dark" style="background:var(--white)">${SHOTS('kid',['k3058','k1857','k9716','k3416'])}<div class="say top" style="background:linear-gradient(rgba(24,26,58,.5),transparent)"><h2 class="rv">Small feet, big&nbsp;party</h2></div></div>`,
+`<div class="pg red"><h2 class="rv" style="font-size:39px;white-space:nowrap">Love goes round</h2><p class="rv" style="--d:1;margin-top:6px">And round. Drag it, then tap a photo.</p><div class="grab sc" data-spin><div class="ring" style="width:${CW}px;height:${CH}px">${RING.map((k,i)=>`<div data-p="${k}" style="transform:rotateY(${i*45}deg) translateZ(${CR}px)">${im(k)}</div>`).join('')}</div></div><h3 id="rn"></h3></div>`,
+`<div class="pg dark" style="background:var(--white)">${SHOTS('kid',['k3058','k1857','k9716','k3416'])}<div class="say top" style="background:linear-gradient(rgba(24,26,58,.5),transparent)"><h2 class="rv">Small feet, big&nbsp;party</h2><p class="rv" style="--d:3">Naps permitted at any time.</p></div></div>`,
 
-`<div class="pg dark shade">${VID('petal')}<div class="say"><h2 class="rv">Pardon the&nbsp;petals</h2><p class="rv" style="--d:1">The couple steps out, and the sky turns red.</p></div></div>`,
+`<div class="pg dark shade">${VID('petal')}<div class="say"><h2 class="rv">Pardon the&nbsp;petals</h2><p class="rv" style="--d:1">They insisted on attending.</p></div></div>`,
 `<div class="pg gold on-gold"><h2 class="rv" style="font-size:50px;letter-spacing:-.03em;white-space:nowrap">Save your date</h2><p class="lead rv" id="pick" style="--d:1">${PICK0}</p><dl class="ask rv" style="--d:2">${[['When','The date, and morning or night'],['What','Wedding, haldi, birthday or company event'],['Where','A hall, a lawn, a beach or your home'],['Who','How many guests you expect']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><a class="btn b-ink" href="tel:+919686429687">Call 96864 29687</a><a class="btn b-line" style="margin-top:8px" ${IG}>Find us on Instagram</a><p class="cred">Photos and films: @prashanth_kotian_photography_, @sp_._photography_._, @flyxcaptures, @reelon.ig and White Swan Events.</p></div>`,
 
-`<div class="pg red" style="align-items:center;justify-content:space-between;text-align:center;padding:64px 32px 32px"><div style="margin:auto 0"><h2 class="rv" style="font-size:42px;line-height:1.04;margin-bottom:26px">See you at<br>the mandap</h2><div style="width:206px;margin:0 auto;padding:14px;background:#fff">${QR}</div><p style="margin-top:14px">Scan for @whiteswan_events</p></div><a class="btn b-gold" style="align-self:stretch" ${IG}>See us on Instagram</a></div>`
+`<div class="pg red" style="align-items:center;justify-content:space-between;text-align:center;padding:64px 32px 32px"><div style="margin:auto 0"><h2 class="rv" style="font-size:42px;line-height:1.04;margin-bottom:26px">See you at<br>the mandap</h2><p class="rv" style="--d:3;font-size:19px;margin:-14px 0 22px">Kindly come hungry.</p><div style="width:206px;margin:0 auto;padding:14px;background:#fff">${QR}</div><p style="margin-top:14px">Scan for @whiteswan_events</p></div><a class="btn b-gold" style="align-self:stretch" ${IG}>See us on Instagram</a></div>`
 ];
 const book=$('#book');
-PAGES.forEach((h,i)=>{const d=document.createElement('div');d.className='page';if(i===0||i===PAGES.length-1)d.dataset.density='hard';if(i>0)h=h.replace('<div class="pg','<div class="pg lgp').replace('>','><button class="tl" aria-label="White Swan Events, go to the first page"><img src="img/logo.webp" width="1232" height="724" alt=""></button>');d.innerHTML=`<div class="pc">${i>0?h.replace(/(<img[^>]*?) src="/g,'$1 data-s="'):h}</div>`;book.append(d);});
+/* every heading is cut into words, so they can arrive one after the other */
+const words=r=>$$('h2.rv',r).forEach(h=>{let n=0;[...h.childNodes].forEach(t=>{if(t.nodeType!==3)return;const f=document.createDocumentFragment();t.textContent.split(/( +)/).forEach(x=>{if(!x.trim()){f.append(x);return;}const b=document.createElement('span');b.className='w';b.style.setProperty('--i',n++);b.textContent=x;f.append(b);});t.replaceWith(f);});});
+PAGES.forEach((h,i)=>{const d=document.createElement('div');d.className='page';if(i===0||i===PAGES.length-1)d.dataset.density='hard';if(i>0)h=h.replace('<div class="pg','<div class="pg lgp').replace('>','><button class="tl" aria-label="White Swan Events, go to the first page"><img src="img/logo.webp" width="1232" height="724" alt=""></button>');d.innerHTML=`<div class="pc">${i>0?h.replace(/(<img[^>]*?) src="/g,'$1 data-s="'):h}</div>`;words(d);book.append(d);});
 const pages=$$('#book .page');
 let at0=0;try{at0=Math.max(0,Math.min(pages.length-1,+sessionStorage.getItem('ws-page')||0));sessionStorage.removeItem('ws-page');}catch(e){}
 const fetchImgs=p=>$$('img[data-s]',p).forEach(m=>{m.src=m.dataset.s;m.removeAttribute('data-s');});
@@ -259,9 +280,28 @@ function grab(el,o){let d=null;
   const up=e=>{if(!d)return;const q=d;d=null;if(e.type==='pointercancel')return;if(q.m<9&&o.tap)o.tap(e,q);o.up&&o.up(e,q);};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);return()=>!!d;}
 /* what we make: a name brings up its photo */
-$$('[data-mk]').forEach(b=>b.onclick=()=>{const k=b.dataset.mk,i=$('#mi'),f=i.parentNode;$$('[data-mk]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});if(f.dataset.id===k)return;f.dataset.id=k;$('#mc').textContent=D[k][1];
-  const n=i.cloneNode();n.src=src(k);n.alt=D[k][0];n.style.objectPosition=D[k][2];i.removeAttribute('id');$$('img:not(#mi)',f).slice(0,-1).forEach(x=>x.remove());f.append(n);
-  const done=()=>{if(!reduce)n.animate([{opacity:0},{opacity:1}],{duration:350}).onfinish=()=>i.remove();else i.remove();};n.style.opacity=0;settled(n).then(()=>{n.style.opacity='';done();});});
+{const f=$('.idx .ph'),I='inset(0 0 0 0)',E='cubic-bezier(.3,.7,.2,1)',o=(a,b,d=850,e=E)=>[[a,b],{duration:d,easing:e}];let auto=!reduce;
+  const FX={wed:o({clipPath:'inset(0 50% 0 50%)'},{clipPath:I}),                                   /* doors open */
+    eng:o({clipPath:'circle(0 at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'},1000),              /* a ring */
+    hal:o({clipPath:'circle(0 at 50% 100%)',filter:'saturate(3) brightness(1.7)'},{clipPath:'circle(125% at 50% 100%)',filter:'none'},1100), /* a splash */
+    dan:o({opacity:0,transform:'rotate(-14deg) scale(1.7)'},{opacity:1,transform:'none'}),          /* a spin */
+    sho:o({clipPath:'inset(100% 0 0 0)'},{clipPath:I},1000),                                         /* a curtain lifts */
+    bir:o({opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'},750,'cubic-bezier(.3,1.5,.5,1)'), /* a balloon pops up */
+    soc:o({clipPath:'polygon(0 0,0 0,0 0,0 0)'},{clipPath:'polygon(0 0,210% 0,0 210%,0 0)'},1000),   /* a page peels */
+    work:o({clipPath:'inset(0 100% 0 0)'},{clipPath:I})};                                            /* a slide changes */
+  const pick=k=>{if(f.dataset.id===k)return;const i=$('#mi');f.dataset.id=k;
+    $$('[data-mk]').forEach(x=>{const on=x.dataset.mk===k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+    const n=new Image();n.alt=D[k][0];n.style.objectPosition=D[k][2];n.src=src(k);i.removeAttribute('id');n.id='mi';
+    settled(n).then(()=>{if(f.dataset.id!==k)return;const old=$$('img',f);f.append(n);const c=$('#mc');c.textContent=D[k][1];
+      if(reduce){old.forEach(x=>x.remove());return;}
+      c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:600,delay:250,fill:'backwards',easing:E});
+      n.animate(...FX[k]).onfinish=()=>old.forEach(x=>x.remove());});};
+  $$('[data-mk]').forEach(b=>b.onclick=()=>{auto=false;pick(b.dataset.mk);});f.addEventListener('click',()=>{auto=false;});
+  /* until someone taps, the photos show themselves */
+  const pg=f.closest('.page');let t=0,warm=false;
+  setInterval(()=>{if(!pg.classList.contains('live')||!live.includes(pg)||document.hidden){t=0;return;}
+    if(!warm){warm=true;MAKE.forEach(k=>{new Image().src=src(k);});}
+    if(auto&&!V.classList.contains('on')&&++t%7===0)pick(MAKE[(MAKE.indexOf(f.dataset.id)+1)%MAKE.length]);},500);}
 /* carousel */
 $$('[data-spin]').forEach(el=>{const o=el.firstElementChild;let ry=0,v=0,hit=null;
   /* open on the click, not on finger-up: otherwise the same tap's click lands on the opened photo and zooms it */
@@ -277,7 +317,7 @@ $$('[data-spin]').forEach(el=>{const o=el.firstElementChild;let ry=0,v=0,hit=nul
     $('#sn').textContent=x[1];$('#sc').textContent=`${k+1} of ${ST.length}`;$('#sd').textContent=x[2];$('#sb').textContent='Best for: '+x[3];$('#stg .zoom').dataset.id=x[0];act.classList.toggle('got',k===got);$('#ch').textContent=k===got?'Undo choice':'Choose this stage';};
   grab(el,{up(e,q){const dx=e.clientX-q.x;if(Math.abs(dx)>28)go(k+(dx<0?1:-1));}});
   th.forEach((b,i)=>b.onclick=()=>go(i));
-  $('#ch').onclick=()=>{got=k===got?-1:k;const x=ST[k];$('#pick').textContent=got<0?PICK0:`Your stage: ${x[1]}. Now tell us these four things.`;$('#sm').href=`sms:+919686429687?&body=${encodeURIComponent(`Hello White Swan, I like stage ${k+1}, ${x[1]}, from your catalogue. Please tell me the price and free dates.`)}`;go(k);};go(0);}
+  $('#ch').onclick=()=>{got=k===got?-1:k;const x=ST[k];$('#pick').textContent=got<0?PICK0:`Your stage: ${x[1]}. Now just tell us four things.`;$('#sm').href=`sms:+919686429687?&body=${encodeURIComponent(`Hello White Swan, I like stage ${k+1}, ${x[1]}, from your catalogue. Please tell me the price and free dates.`)}`;go(k);};go(0);}
 $$('[data-boom]').forEach(el=>{const c=el.nextElementSibling;grab(el,{tap(e){const r=el.getBoundingClientRect(),k=390/r.width;c.fx&&c.fx.rocket((e.clientX-r.left)*k,Math.min(300,(e.clientY-r.top)*k));}});});
 $('[data-lamp]').onclick=e=>{const on=$('#lamp').classList.toggle('lit');e.currentTarget.textContent=on?'Switch off the lights':'Switch on the lights';};
 
@@ -316,7 +356,7 @@ const scale=()=>book.style.setProperty('--s',pf.getBoundsRect().pageWidth/390);
 const seat=(i,land)=>{$('#turns').classList.toggle('closed',land&&(i===0||i===pages.length-1));$('#shift').classList.toggle('at-start',land&&i===0);$('#shift').classList.toggle('at-end',land&&i===pages.length-1);};
 const upd=()=>{const i=pf.getCurrentPageIndex(),N=pages.length,land=pf.getOrientation()==='landscape';seat(i,land);
   $('#prev').disabled=i===0;$('#next').disabled=i===N-1;
-  $('#count').textContent=i===0||i===N-1?'':land?`${i+1}–${i+2} of ${N}`:`${i+1} of ${N}`;setLive();};
+  $('#count').textContent=i===0||i===N-1?'':land?`${i+1}–${i+2} / ${N}`:`${i+1} / ${N}`;setLive();};
 /* the closed book slides to the middle of the table as it opens */
 const turn=d=>{if(!pf)return;const i=pf.getCurrentPageIndex(),land=pf.getOrientation()==='landscape';if(land&&((d>0&&i===0)||(d<0&&i===pages.length-1)))seat(1,land);d>0?pf.flipNext():pf.flipPrev();};
 const start=()=>{if(started)return;started=true;
